@@ -1,0 +1,10 @@
+# procmon — top processes by CPU
+# Self-sourcing: re-run `ps` every 2s; each run's lines replace the stream.
+# ps -o pcpu=,comm= prints no header (the `=` suffixes suppress it) on macOS + Linux,
+# emitting `  <cpu%>  <command>` rows. Sort numerically-descending on the leading
+# CPU column, keep the top 20, render as a two-column table.
+
+! { ps -A -o pcpu=,comm= } every 2s
+
+table .procs -label "Top processes by CPU" -cols "CPU%,COMMAND" -color green
+source .procs { in; nonempty; sort -n -r; take 20 }

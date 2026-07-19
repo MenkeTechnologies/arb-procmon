@@ -1,0 +1,5 @@
+[package]
+name = "procmon"
+version = "0.1.0"
+license = "MIT"
+description = "Top processes by CPU — a live, self-sourcing table sorted by CPU% descending."
